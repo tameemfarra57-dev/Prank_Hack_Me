@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hack Me - Access Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+            /* خط المبرمجين */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #0d1f0d 0%, #000000 100%);
+            color: #00ff00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .login-card {
+            background-color: rgba(0, 15, 0, 0.9);
+            border: 2px solid #00ff00;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            direction: ltr;
+            /* لجعل النصوص الإنجليزية متناسقة */
+        }
+
+        .login-card h2 {
+            margin-top: 0;
+            color: #00ff00;
+            text-shadow: 0 0 8px #00ff00;
+            font-size: 28px;
+        }
+
+        .login-card p {
+            font-size: 14px;
+            color: #80ff80;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #009a15;
+            border-radius: 5px;
+            background-color: #050505;
+            color: #00ff00;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #00ff00;
+            box-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #00ff00;
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #00cc00;
+            box-shadow: 0 0 15px #00ff00;
+        }
+
+        #prank-screen {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .warning-icon {
+            font-size: 80px;
+            margin-bottom: 10px;
+        }
+
+        .hack-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 15px #000;
+            margin: 10px 0;
+        }
+
+        .hack-sub {
+            font-size: 18px;
+            color: #ffe5ec;
+        }
+
+        .reveal-btn {
+            margin-top: 30px;
+            background-color: #fff;
+            color: #d90429;
+            width: auto;
+            padding: 10px 25px;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translate(2px, 1px) rotate(0deg);
+            }
+
+            20% {
+                transform: translate(-3px, -2px) rotate(-1deg);
+            }
+
+            40% {
+                transform: translate(3px, 2px) rotate(1deg);
+            }
+
+            60% {
+                transform: translate(-2px, 3px) rotate(0deg);
+            }
+
+            80% {
+                transform: translate(2px, -1px) rotate(1deg);
+            }
+
+            100% {
+                transform: translate(-1px, 2px) rotate(-1deg);
+            }
+        }
+
+        @keyframes flashRed {
+
+            0%,
+            100% {
+                background-color: #d90429;
+            }
+
+            50% {
+                background-color: #590d22;
+            }
+        }
+
+        .hacked-mode {
+            animation: shake 0.15s infinite, flashRed 0.4s infinite;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card" id="login-box">
+        <h2>&gt;_ Hack Me</h2>
+        <p>Sign up and start hacking</p>
+        <form onsubmit="triggerPrank(event)">
+            <input type="text" placeholder="Username / Email" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">INITIALIZE HACK</button>
+        </form>
+    </div>
+
+    <div id="prank-screen">
+        <div class="warning-icon">⚠️</div>
+        <div class="hack-title">تم تهكير هاتفك بنجاح يا عمر!</div>
+        <div class="hack-sub">يبدو أن الهاكر وقع في الفخ... جاري سحب الملفات 99%</div>
+        <button class="reveal-btn" onclick="stopPrank()">امزح معك! اضغط للإيقاف 😂</button>
+    </div>
+
+    <script>
+        let vibrateInterval;
+
+        function triggerPrank(event) {
+            event.preventDefault();
+            document.getElementById('login-box').style.display = 'none';
+            document.getElementById('prank-screen').style.display = 'block';
+            document.body.classList.add('hacked-mode');
+
+            if (navigator.vibrate) {
+                vibrateInterval = setInterval(() => {
+                    navigator.vibrate([300, 100, 300]);
+                }, 700);
+            }
+        }
+
+        function stopPrank() {
+            document.body.classList.remove('hacked-mode');
+            clearInterval(vibrateInterval);
+            if (navigator.vibrate) {
+                navigator.vibrate(0);
+            }
+            alert("تعيش وتأكل غيرها يا عمر! هذا مجرد مقلب برمجي ولم يتم حفظ أي شيء.");
+            location.reload();
+        }
+    </script>
+
+</body>
+
+</html>
